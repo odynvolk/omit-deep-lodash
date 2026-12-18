@@ -1,3 +1,5 @@
+"use strict";
+
 const omit = require("lodash/omit");
 
 module.exports = function omitDeepLodash(input, props) {

@@ -1,14 +1,19 @@
-const omitDeep = require("../lib/index");
+"use strict";
+
+const {describe, it} = require("node:test");
+const assert = require("node:assert/strict");
+
+const omitDeep = require("../src/index");
 
 describe(".omitDeep()", () => {
   it("should recursively omit key passed as a string.", () => {
     const o = omitDeep({a: "a", b: "b", c: {b: "b", d: "d", e: {b: "b", f: "f", g: {b: "b", c: "c"}}}}, "b");
-    expect(o).to.deep.equal({a: "a", c: {d: "d", e: {f: "f", g: {c: "c"}}}});
+    assert.deepEqual(o, {a: "a", c: {d: "d", e: {f: "f", g: {c: "c"}}}});
   });
 
   it("should recursively omit key passed as an array.", () => {
     const o = omitDeep({a: "a", b: "b", c: {b: "b", d: "d", e: {b: "b", f: "f", g: {b: "b", c: "c"}}}}, ["b"]);
-    expect(o).to.deep.equal({a: "a", c: {d: "d", e: {f: "f", g: {c: "c"}}}});
+    assert.deepEqual(o, {a: "a", c: {d: "d", e: {f: "f", g: {c: "c"}}}});
   });
 
   it("should recursively omit multiple keys.", () => {
@@ -17,7 +22,7 @@ describe(".omitDeep()", () => {
       b: "b",
       c: {b: "b", d: "d", e: {b: "b", f: "f", g: {b: "b", c: "c"}}}
     }, ["b", "d", "f"]);
-    expect(o).to.deep.equal({a: "a", c: {e: {g: {c: "c"}}}});
+    assert.deepEqual(o, {a: "a", c: {e: {g: {c: "c"}}}});
   });
 
   it("should recursively omit multiple keys, by listing them as arguments", () => {
@@ -26,27 +31,27 @@ describe(".omitDeep()", () => {
       b: "b",
       c: {b: "b", d: "d", e: {b: "b", f: "f", g: {b: "b", c: "c"}}}
     }, "b", "d", "f");
-    expect(o).to.deep.equal({a: "a", c: {e: {g: {c: "c"}}}});
+    assert.deepEqual(o, {a: "a", c: {e: {g: {c: "c"}}}});
   });
 
   it("should omit the given keys.", () => {
     const o = omitDeep({a: "a", b: "b", c: "c"}, ["a", "c"]);
-    expect(o).to.deep.equal({b: "b"});
+    assert.deepEqual(o, {b: "b"});
   });
 
   it("should return the object if no keys are specified.", () => {
     const o = omitDeep({a: "a", b: "b", c: "c"});
-    expect(o).to.deep.equal({a: "a", b: "b", c: "c"});
+    assert.deepEqual(o, {a: "a", b: "b", c: "c"});
   });
 
   it("should return an empty object if no object is specified.", () => {
     const o = omitDeep(undefined);
-    expect(o).to.be.undefined;
+    assert.equal(o, undefined);
   });
 
   it("should return the input unchanged if not an array or an object", () => {
     const o = omitDeep("foo");
-    expect(o).to.equal("foo");
+    assert.equal(o, "foo");
   });
 
   it("should omit keys from objects in arrays", () => {
@@ -57,7 +62,7 @@ describe(".omitDeep()", () => {
       ]
     ], "b");
 
-    expect(o).to.deep.equal([
+    assert.deepEqual(o, [
       {a: "a"},
       [
         {a: "a"}
@@ -70,7 +75,7 @@ describe(".omitDeep()", () => {
       "numbers": ["1", "2"]
     }, "nothing");
 
-    expect(o).to.deep.equal({
+    assert.deepEqual(o, {
       "numbers": ["1", "2"]
     });
   });
@@ -82,7 +87,7 @@ describe(".omitDeep()", () => {
         "updated_at": "2017-08-24T13:04:58.525Z"
       }, {});
 
-      expect(o).to.deep.equal({
+      assert.deepEqual(o, {
         "created_at": "2017-08-24T13:04:58.558Z",
         "updated_at": "2017-08-24T13:04:58.525Z"
       });
@@ -94,7 +99,7 @@ describe(".omitDeep()", () => {
         "updated_at": "2017-08-24T13:04:58.525Z"
       }, "created_at");
 
-      expect(o).to.deep.equal({
+      assert.deepEqual(o, {
         "updated_at": "2017-08-24T13:04:58.525Z"
       });
     });
@@ -108,7 +113,7 @@ describe(".omitDeep()", () => {
         "updated_at"
       ]);
 
-      expect(o).to.deep.equal({});
+      assert.deepEqual(o, {});
     });
   });
 
@@ -117,7 +122,7 @@ describe(".omitDeep()", () => {
       "foo": undefined
     }, "bar");
 
-    expect(o).to.deep.equal({
+    assert.deepEqual(o, {
       "foo": undefined
     });
   });
@@ -127,13 +132,13 @@ describe(".omitDeep()", () => {
     const original = {"a": 1, "b": b, "o": 1};
 
     const omitted = omitDeep(original, "o");
-    expect(omitted).to.deep.equal({
+    assert.deepEqual(omitted, {
       "a": 1,
       "b": {
         "c": 1,
       },
     });
-    expect(original).to.deep.equal({
+    assert.deepEqual(original, {
       "a": 1,
       "o": 1,
       "b": {
@@ -141,7 +146,7 @@ describe(".omitDeep()", () => {
         "o": 1,
       },
     });
-    expect(omitted).to.not.equal(original);
-    expect(omitted.b).to.not.equal(b);
+    assert.notEqual(omitted, original);
+    assert.notEqual(omitted.b, b);
   });
 });

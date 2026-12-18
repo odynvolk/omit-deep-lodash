@@ -10,8 +10,5 @@ node_modules
 # IntelliJ etc
 .idea
 
-# build directory
-lib
-
 # Cache
 .eslintcache
