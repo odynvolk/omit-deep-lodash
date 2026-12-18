@@ -7,7 +7,7 @@
   "author": "Alexi Rahman (https://github.com/odynvolk)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/odynvolk/omit-deep-lodash.git"
+    "url": "git+https://github.com/odynvolk/omit-deep-lodash.git"
   },
   "bugs": {
     "url": "https://github.com/odynvolk/omit-deep-lodash/issues"
