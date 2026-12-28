@@ -44,6 +44,22 @@ Install dev dependencies:
 $ npm i -d && npm test
 ```
 
+## TypeScript
+
+TypeScript 5.0+ infers the remaining properties for literal keys on plain
+objects and arrays. Use `as const` for key lists stored in variables.
+Dynamic string keys make properties optional. Lodash path expressions
+such as `"user.id"` are not modeled as nested paths.
+
+```ts
+import omitDeep = require("omit-deep-lodash");
+
+const rows = omitDeep([{ id: 1, name: "Ada" }], "id");
+rows[0].name.toUpperCase();
+```
+
+Run the type tests with `npx --package typescript@5.9.3 tsc --strict --noEmit type-tests/index.ts`.
+
 ## Contributing
 
 Pull requests and stars are always welcome. For bugs and feature requests, [please create an issue](https://github.com/odynvolk/omit-deep-lodash/issues/new)
